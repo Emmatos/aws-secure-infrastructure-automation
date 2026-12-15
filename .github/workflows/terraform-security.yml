@@ -33,12 +33,13 @@ jobs:
       - name: Refresh Terraform Provider Checksums
         run: terraform -chdir=terraform/environments/dev providers lock -platform=linux_amd64 -platform=windows_amd64
 
-      - name: Upload Updated Terraform Lock File
+       - name: Upload Updated Terraform Lock File
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: terraform-provider-lockfile
           path: terraform/environments/dev/.terraform.lock.hcl
+          include-hidden-files: true
 
       - name: Terraform Initialize
         run: terraform -chdir=terraform/environments/dev init -backend=false -lockfile=readonly
