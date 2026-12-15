@@ -1,0 +1,59 @@
+
+name: Terraform Security Pipeline
+2
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-security:
+    name: Terraform Validation and Security
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.16.5
+
+      - name: Terraform Format Check
+        run: terraform -chdir=terraform/environments/dev fmt -check -recursive
+
+      - name: Terraform Initialize
+        run: terraform -chdir=terraform/environments/dev init -backend=false -lockfile=readonly
+
+      - name: Terraform Validate
+        run: terraform -chdir=terraform/environments/dev validate
+
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.66.0
+
+      - name: Initialize TFLint
+        run: tflint --init --chdir=terraform/environments/dev
+
+      - name: Run TFLint
+        run: tflint --chdir=terraform/environments/dev
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Checkov
+        run: pip install checkov==3.4.11
+
+      - name: Run Checkov Security Scan
+        run: checkov -d terraform/environments/dev --framework terraform --soft-fail-on CKV2_AWS_5
