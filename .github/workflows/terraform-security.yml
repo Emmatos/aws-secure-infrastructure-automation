@@ -1,6 +1,6 @@
 
 name: Terraform Security Pipeline
-2
+
 on:
   push:
     branches:
