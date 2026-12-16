@@ -1,4 +1,3 @@
-:::writing{variant="document" id="62841"}
 # AWS Secure Infrastructure Automation
 
 **Terraform | AWS | DevSecOps | Infrastructure as Code | Cloud Security**
@@ -240,4 +239,3 @@ LinkedIn: https://www.linkedin.com/in/pharm-emma-obidike/
 ---
 
 *This project is an educational and professional portfolio demonstration of secure AWS infrastructure design and automated security validation. It is not a production deployment.*
-:::
