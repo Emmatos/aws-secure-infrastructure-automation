@@ -26,12 +26,11 @@ The objective is to identify infrastructure misconfigurations early, enforce sec
 - Maintain a zero-cost, local-first development approach.
 
 ## Architecture Overview
-### Infrastructure Architecture
+### AWS Infrastructure Architecture
 
-The following diagram illustrates the Terraform-defined AWS infrastructure, security controls, logging architecture and CI pipeline. Planned application resources are distinguished from implemented configuration.
+![AWS Secure Infrastructure Architecture](docs/architecture/aws-secure-infrastructure.png)
 
-[View the AWS Infrastructure Architecture Diagram](docs/architecture/aws-secure-infrastructure.md)
-
+*Green represents implemented Terraform configuration; amber represents planned resources that have not been deployed.*
 The Terraform configuration describes the following infrastructure components:
 
 | Component | Purpose |
